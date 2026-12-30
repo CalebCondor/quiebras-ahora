@@ -1,129 +1,88 @@
 ---
-import { Phone, Clock, ShieldCheck, Scale, ArrowRight } from "@lucide/astro";
-
-const values = [
-  {
-    title: "Puntualidad",
-    description:
-      "Aseguramos cumplimiento exacto de plazos para cada proyecto.",
-    icon: Clock,
-  },
-  {
-    title: "Integridad Total",
-    description:
-      "Garantizamos transparencia y fiabilidad en cada acción.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Consejo Experto",
-    description:
-      "Ofrecemos orientación legal precisa para su tranquilidad.",
-    icon: Scale,
-  },
-];
+import { Gavel } from "@lucide/astro";
 ---
 
 <section
   id="inicio"
-  class="relative w-full min-h-[540px] lg:min-h-[640px] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-36 overflow-hidden bg-[#111]"
+  class="relative w-full min-h-[100svh] max-h-[1080px] flex flex-col justify-end overflow-hidden bg-surface-dark"
 >
-  <!-- Background Image + Responsive Dark Overlay -->
-  <div class="absolute inset-0 z-0">
+  <!-- Background Editorial Photography Positioned Cleanly Above Text Zone -->
+  <div
+    class="absolute inset-x-0 top-0 h-[66%] sm:h-[72%] lg:h-[76%] z-0 pointer-events-none select-none overflow-hidden"
+  >
     <img
-      src="/images/herobg.webp"
-      alt="Consulta legal con abogados especialistas en quiebras en Puerto Rico"
-      class="w-full h-full object-cover object-[65%_center] lg:object-center"
+      src="/images/hero-consultation.webp"
+      alt="Consulta legal con abogados expertos en quiebras en Puerto Rico"
+      class="w-full h-full object-cover object-[center_18%] brightness-[0.76] contrast-[1.08] saturate-[0.78]"
+      loading="eager"
+      fetchpriority="high"
     />
+
+    <!-- Subtle top vignette for crisp white floating navigation -->
     <div
-      class="absolute inset-0 bg-gradient-to-b from-black/82 via-black/75 to-black/88 lg:bg-gradient-to-r lg:from-black/88 lg:via-black/72 lg:to-black/45"
+      class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/80 via-black/35 to-transparent"
+    >
+    </div>
+
+    <!-- Moody chiaroscuro edge shadows -->
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_74%_72%_at_50%_42%,transparent_22%,rgba(15,15,15,0.84)_100%)]"
+    >
+    </div>
+
+    <!-- Seamless feathered fade from table edge into brand dark surface -->
+    <div
+      class="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-surface-dark via-surface-dark/88 to-transparent"
     >
     </div>
   </div>
 
-  <!-- Main Hero Content -->
+  <!-- Subtle Brand Crimson Ambient Glow -->
   <div
-    class="relative z-10 max-w-[1400px] mx-auto w-full px-5 sm:px-8 my-auto py-8 sm:py-12 lg:py-16"
+    class="absolute inset-x-0 bottom-0 h-[45%] z-0 pointer-events-none bg-[radial-gradient(ellipse_48%_55%_at_50%_100%,rgba(204,0,0,0.14)_0%,transparent_72%)]"
   >
-    <div class="max-w-2xl">
-      <p
-        class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-white/90 bg-white/10 backdrop-blur-xs border border-white/15 px-3 py-1.5 rounded-full mb-4 sm:mb-5"
-      >
-        <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span>
-        <span>Consultas gratis · Puerto Rico</span>
-      </p>
-
-      <h1
-        class="text-[1.75rem] sm:text-4xl lg:text-5xl font-bold text-white leading-[1.16] tracking-tight mb-4 text-balance"
-      >
-        Más de 33 años de experiencia en Quiebras
-      </h1>
-
-      <p
-        class="text-sm sm:text-base lg:text-lg leading-relaxed text-white/80 mb-2.5 max-w-xl"
-      >
-        Miles de clientes representados exitosamente. Defendemos tus derechos
-        con profesionalismo y ética.
-      </p>
-
-      <p
-        class="text-sm sm:text-base text-white/90 font-medium leading-relaxed mb-6 sm:mb-8"
-      >
-        Llámanos al{" "}
-        <a
-          href="tel:+17876345208"
-          class="text-white font-bold underline decoration-primary decoration-2 underline-offset-4 hover:text-white/80 tabular-nums whitespace-nowrap"
-        >
-          +1 (787) 634-5208
-        </a>{" "}
-        sin compromiso.
-      </p>
-
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-        <a
-          href="tel:+17876345208"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-dark text-white px-7 py-3.5 font-bold text-xs sm:text-sm uppercase tracking-widest transition-all shadow-lg hover:-translate-y-0.5"
-        >
-          <Phone class="w-4 h-4 shrink-0" />
-          <span>Llamar ahora</span>
-        </a>
-
-        <a
-          href="#contacto"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/35 bg-white/10 hover:bg-white hover:text-gray-900 text-white backdrop-blur-xs px-7 py-3.5 font-bold text-xs sm:text-sm uppercase tracking-widest transition-all"
-        >
-          <span>Haz tu cita</span>
-          <ArrowRight class="w-4 h-4 shrink-0" />
-        </a>
-      </div>
-    </div>
   </div>
 
-  <!-- Bottom Values Bar Integrated Over Image -->
+  <!-- Centered Editorial Hero Content Anchored in Lower Half -->
   <div
-    class="relative z-10 w-full bg-black/65 backdrop-blur-md border-t border-white/15"
+    class="relative z-10 w-full max-w-[920px] mx-auto px-5 sm:px-8 pt-64 sm:pt-72 lg:pt-[47vh] pb-12 sm:pb-14 lg:pb-16 text-center flex flex-col items-center"
   >
-    <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
-      <div
-        class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/15"
+    <!-- Frosted Trust Pill Badge -->
+    <div
+      class="inline-flex items-center gap-2.5 rounded-full bg-surface-dark-elevated/80 backdrop-blur-md border border-white/15 pl-1.5 pr-4 py-1.5 mb-5 sm:mb-6 shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+    >
+      <span
+        class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(204,0,0,0.45)]"
       >
-        {
-          values.map((item) => (
-            <div class="py-4 md:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex items-start gap-3">
-              <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-primary/20 border border-primary/40 text-white flex items-center justify-center shrink-0 mt-0.5">
-                <item.icon class="w-4 h-4" />
-              </div>
-              <div>
-                <h2 class="text-[13px] sm:text-sm font-bold text-white leading-snug mb-0.5">
-                  {item.title}
-                </h2>
-                <p class="text-xs sm:text-[13px] text-white/75 leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
+        <Gavel class="w-3.5 h-3.5" />
+      </span>
+      <span class="text-xs sm:text-[13px] font-medium text-white/95 tracking-tight">
+        Protegiendo tus Derechos y Patrimonio
+      </span>
     </div>
+
+    <!-- Editorial Two-Line Display Headline -->
+    <h1
+      class="text-[2rem] sm:text-5xl lg:text-[3.75rem] font-medium text-white leading-[1.08] tracking-[-0.03em] mb-4 sm:mb-5 text-balance max-w-[820px]"
+    >
+      Asesoría legal experta<br />en casos de quiebra
+    </h1>
+
+    <!-- Concise Two-Line Value Proposition -->
+    <p
+      class="text-sm sm:text-[15px] text-white/70 leading-[1.6] max-w-[600px] mx-auto mb-7 sm:mb-8 font-normal text-pretty"
+    >
+      Más de 33 años ofreciendo soluciones estratégicas en quiebras y deudas
+      para que personas y negocios en Puerto Rico avancen con confianza.
+    </p>
+
+    <!-- Primary Brand CTA Pill -->
+    <a
+      href="#contacto"
+      class="inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-dark text-white rounded-full px-7 py-3.5 text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_12px_32px_rgba(204,0,0,0.38)] hover:shadow-[0_16px_38px_rgba(204,0,0,0.5)] hover:-translate-y-0.5 active:translate-y-0"
+    >
+      <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0" aria-hidden="true"></span>
+      <span>Agendar Consulta Gratis</span>
+    </a>
   </div>
 </section>

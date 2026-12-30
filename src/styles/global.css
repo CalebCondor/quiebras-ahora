@@ -3,18 +3,124 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-primary: #cc0000;
-  --color-primary-dark: #990000;
-  --color-secondary: #f5f5f5;
-  --color-accent: #e5e5e5;
+/* ==========================================================================
+   Quiebras Ahora — Paleta de Colores Corporativa
+   Bufete de Abogados Especialistas en Quiebras · Puerto Rico
+   ========================================================================== */
 
-  --font-sans: "Montserrat", sans-serif;
-  --font-montserrat: "Montserrat", sans-serif;
+:root {
+  /* 1. Escala de Marca (Rojo Corporativo) */
+  --brand-50: #fef2f2;
+  --brand-100: #fee2e2;
+  --brand-200: #fecaca;
+  --brand-500: #e01a1a;
+  --brand-600: #cc0000;
+  --brand-700: #990000;
+  --brand-800: #7a0000;
+  --brand-900: #4c0505;
+
+  /* 2. Escala de Neutros y Superficies Claras */
+  --neutral-0: #ffffff;
+  --neutral-50: #fafafa;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #e5e5e5;
+  --neutral-300: #d4d4d4;
+  --neutral-400: #a3a3a3;
+  --neutral-500: #737373;
+  --neutral-600: #525252;
+  --neutral-700: #404040;
+  --neutral-800: #262626;
+  --neutral-900: #1a1a1a;
+  --neutral-950: #0f0f0f;
+
+  /* 3. Superficies Oscuras Editoriales (Hero, Header Dark, Footer) */
+  --surface-dark: var(--neutral-950);
+  --surface-dark-elevated: #171717;
+  --surface-dark-soft: #222222;
+  --surface-light: var(--neutral-50);
+
+  /* 4. Colores Funcionales y Canales */
+  --whatsapp: #25d366;
+  --whatsapp-dark: #1ebe5d;
+  --success: #16a34a;
+  --warning: #d97706;
+  --destructive: #dc2626;
+
+  /* 5. Tokens Semánticos (Tema Claro + shadcn/ui) */
+  --radius: 0.625rem;
+  --background: var(--neutral-0);
+  --foreground: var(--neutral-900);
+  --card: var(--neutral-0);
+  --card-foreground: var(--neutral-900);
+  --popover: var(--neutral-0);
+  --popover-foreground: var(--neutral-900);
+
+  --primary: var(--brand-600);
+  --primary-dark: var(--brand-700);
+  --primary-light: var(--brand-50);
+  --primary-foreground: var(--neutral-0);
+
+  --secondary: var(--neutral-100);
+  --secondary-foreground: var(--neutral-900);
+  --muted: var(--neutral-100);
+  --muted-foreground: var(--neutral-500);
+  --accent: var(--brand-600);
+  --accent-foreground: var(--neutral-0);
+
+  --border: var(--neutral-200);
+  --input: var(--neutral-200);
+  --ring: var(--brand-600);
+
+  /* 6. Gráficas y Sidebar */
+  --chart-1: var(--brand-600);
+  --chart-2: var(--neutral-900);
+  --chart-3: var(--neutral-700);
+  --chart-4: var(--brand-700);
+  --chart-5: var(--neutral-200);
+
+  --sidebar: var(--neutral-0);
+  --sidebar-foreground: var(--neutral-900);
+  --sidebar-primary: var(--brand-600);
+  --sidebar-primary-foreground: var(--neutral-0);
+  --sidebar-accent: var(--neutral-100);
+  --sidebar-accent-foreground: var(--neutral-900);
+  --sidebar-border: var(--neutral-200);
+  --sidebar-ring: var(--brand-600);
 }
 
+.dark {
+  --background: var(--surface-dark);
+  --foreground: var(--neutral-0);
+  --card: var(--surface-dark-elevated);
+  --card-foreground: var(--neutral-0);
+  --popover: var(--surface-dark-elevated);
+  --popover-foreground: var(--neutral-0);
 
+  --primary: var(--brand-600);
+  --primary-dark: var(--brand-700);
+  --primary-light: var(--brand-900);
+  --primary-foreground: var(--neutral-0);
+
+  --secondary: var(--neutral-900);
+  --secondary-foreground: var(--neutral-0);
+  --muted: var(--neutral-800);
+  --muted-foreground: rgba(255, 255, 255, 0.65);
+  --accent: var(--brand-600);
+  --accent-foreground: var(--neutral-0);
+
+  --destructive: #f87171;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: var(--brand-600);
+}
+
+/* Mapeo de Tokens para Tailwind CSS v4 */
 @theme inline {
+  /* Tipografía */
+  --font-sans: "Montserrat", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+
+  /* Radios */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -22,6 +128,28 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Escala de Marca */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+
+  /* Superficies Editoriales y Canales */
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
+  --color-surface-dark-soft: var(--surface-dark-soft);
+  --color-surface-light: var(--surface-light);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-dark: var(--whatsapp-dark);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  /* Tokens Semánticos */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -29,6 +157,8 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -40,6 +170,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* Gráficas y Sidebar */
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -53,63 +185,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-}
-
-:root {
-  --radius: 0.625rem;
-  --background: #ffffff;
-  --foreground: #1a1a1a;
-  --card: #ffffff;
-  --card-foreground: #1a1a1a;
-  --popover: #ffffff;
-  --popover-foreground: #1a1a1a;
-  --primary: #cc0000;
-  --primary-foreground: #ffffff;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #1a1a1a;
-  --muted: #f5f5f5;
-  --muted-foreground: #737373;
-  --accent: #cc0000;
-  --accent-foreground: #ffffff;
-  --destructive: #dc2626;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #cc0000;
-  --chart-1: #cc0000;
-  --chart-2: #1a1a1a;
-  --chart-3: #404040;
-  --chart-4: #990000;
-  --chart-5: #e5e5e5;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #1a1a1a;
-  --sidebar-primary: #cc0000;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f5f5f5;
-  --sidebar-accent-foreground: #1a1a1a;
-  --sidebar-border: #e5e5e5;
-  --sidebar-ring: #cc0000;
-}
-
-.dark {
-  /* Diseño oscuro por defecto, basado en negro, gris y rojo */
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #121212;
-  --card-foreground: #ffffff;
-  --popover: #121212;
-  --popover-foreground: #ffffff;
-  --primary: #cc0000;
-  --primary-foreground: #ffffff;
-  --secondary: #1a1a1a;
-  --secondary-foreground: #ffffff;
-  --muted: #262626;
-  --muted-foreground: rgba(255, 255, 255, 0.6);
-  --accent: #cc0000;
-  --accent-foreground: #ffffff;
-  --destructive: #f87171;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.1);
-  --ring: #cc0000;
 }
 
 @layer base {
