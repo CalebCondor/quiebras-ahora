@@ -1,0 +1,51 @@
+---
+import "../../styles/global.css";
+import "lenis/dist/lenis.css";
+import { getBlogPosts } from "../../data/blog";
+import { BlogAdminPanel } from "../../components/admin/BlogAdminPanel";
+
+const blogPosts = getBlogPosts();
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel de Blog | Quiebras Ahora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..700;1,300..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <BlogAdminPanel client:load initialPosts={blogPosts} />
+
+    <script>
+      import Lenis from "lenis";
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        new Lenis({
+          autoRaf: true,
+          duration: 1.1,
+          smoothWheel: true,
+          autoToggle: true,
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: "Montserrat", sans-serif;
+  }
+</style>

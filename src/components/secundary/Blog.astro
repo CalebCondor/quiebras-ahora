@@ -1,12 +1,13 @@
 ---
 import { BookOpen, Calendar, User, ArrowRight } from "@lucide/astro";
-import { blogPosts } from "../../data/blog";
+import { getBlogPosts } from "../../data/blog";
 
 interface Props {
   showHeader?: boolean;
 }
 
 const { showHeader = true } = Astro.props;
+const blogPosts = getBlogPosts();
 ---
 
 <section id="blog" class="py-24 px-8 bg-white overflow-hidden">
@@ -37,25 +38,36 @@ const { showHeader = true } = Astro.props;
 
     <!-- Blog Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-      {blogPosts.map((post) => (
-        <article class="group relative flex flex-col bg-white border border-gray-100 hover:border-primary/20 transition-all duration-500 shadow-sm hover:shadow-2xl overflow-hidden h-full">
-          <!-- Post Image -->
-          <div class="relative h-64 overflow-hidden">
-            <img 
-              src={post.image} 
-              alt={post.title} 
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[0.2] group-hover:grayscale-0"
-            />
-            <div class="absolute top-4 left-4">
-              <span class="bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1">
-                {post.category}
-              </span>
+      {blogPosts.map((post, index) => (
+        <article class="group relative flex flex-col bg-white border border-gray-100 border-t-2 border-t-primary/80 hover:border-primary/30 transition-all duration-300 shadow-sm hover:shadow-xl overflow-hidden h-full">
+          {post.image && (
+            <div class="relative h-56 overflow-hidden">
+              <img
+                src={post.image}
+                alt={post.title}
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute top-4 left-4">
+                <span class="bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                  {post.category}
+                </span>
+              </div>
             </div>
-          </div>
+          )}
 
-          <!-- Post Content -->
           <div class="p-8 flex flex-col flex-1">
-            <div class="flex items-center gap-4 text-xs font-medium text-gray-400 mb-4">
+            {!post.image && (
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <span class="bg-primary-light text-primary text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                  {post.category}
+                </span>
+                <span class="text-xs font-bold text-gray-300 tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+            )}
+
+            <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-gray-400 mb-4">
               <div class="flex items-center gap-1.5">
                 <Calendar class="w-3.5 h-3.5" />
                 <span>{post.date}</span>
@@ -74,8 +86,11 @@ const { showHeader = true } = Astro.props;
               {post.excerpt}
             </p>
 
-            <a href={`/blog/${post.slug}`} class="mt-auto inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-[10px] group/link after:absolute after:inset-0">
-              Leer Artículo Completo 
+            <a
+              href={`/blog/${post.slug}`}
+              class="mt-auto pt-5 border-t border-gray-100 inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-[10px] group/link after:absolute after:inset-0"
+            >
+              Leer Artículo Completo
               <ArrowRight class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
             </a>
           </div>

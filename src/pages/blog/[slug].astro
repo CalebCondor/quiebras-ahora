@@ -1,16 +1,24 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { blogPosts } from "../../data/blog";
+import { getBlogPosts } from "../../data/blog";
 import { Calendar, User, ArrowLeft, Share2 } from "@lucide/astro";
 
 export function getStaticPaths() {
-  return blogPosts.map((post) => ({
+  const posts = getBlogPosts();
+  return posts.map((post) => ({
     params: { slug: post.slug },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
+const allPosts = getBlogPosts();
+
+const categoryCounts = new Map<string, number>();
+for (const item of allPosts) {
+  categoryCounts.set(item.category, (categoryCounts.get(item.category) || 0) + 1);
+}
+const categories = Array.from(categoryCounts.entries());
 ---
 
 <Layout>
@@ -26,7 +34,7 @@ const { post } = Astro.props;
       </a>
 
       <!-- Header Section -->
-      <header class="mb-16">
+      <header class="mb-14">
         <div
           class="inline-block px-4 py-1.5 mb-8 text-[11px] font-bold tracking-[0.25em] text-primary uppercase bg-primary/5 rounded-full"
         >
@@ -34,10 +42,14 @@ const { post } = Astro.props;
         </div>
 
         <h1
-          class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 leading-[1.16] mb-8 text-balance"
+          class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 leading-[1.16] mb-6 text-balance"
         >
           {post.title}
         </h1>
+
+        <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-8 max-w-3xl">
+          {post.excerpt}
+        </p>
 
         <div
           class="flex flex-wrap items-center gap-8 py-8 border-y border-gray-100"
@@ -75,7 +87,9 @@ const { post } = Astro.props;
           </div>
 
           <button
-            class="ml-auto flex items-center gap-2 text-gray-400 hover:text-primary transition-colors text-xs font-bold uppercase tracking-widest"
+            type="button"
+            onclick="navigator.clipboard?.writeText(window.location.href)"
+            class="ml-auto flex items-center gap-2 text-gray-400 hover:text-primary transition-colors text-xs font-bold uppercase tracking-widest cursor-pointer"
           >
             <Share2 class="w-4 h-4" />
             Compartir
@@ -83,22 +97,22 @@ const { post } = Astro.props;
         </div>
       </header>
 
-      <!-- Featured Image -->
-      <div
-        class="relative h-[400px] md:h-[600px] mb-20 overflow-hidden shadow-2xl"
-      >
-        <img
-          src={post.image}
-          alt={post.title}
-          class="w-full h-full object-cover"
-        />
-      </div>
+      <!-- Featured Image (when uploaded) -->
+      {post.image && (
+        <div class="relative h-[340px] md:h-[520px] mb-16 overflow-hidden shadow-xl">
+          <img
+            src={post.image}
+            alt={post.title}
+            class="w-full h-full object-cover"
+          />
+        </div>
+      )}
 
       <!-- Content Section -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
         <div class="lg:col-span-8">
           <div
-            class="prose prose-lg max-w-none prose-headings:text-gray-900 prose-p:text-gray-600 prose-p:leading-relaxed prose-li:text-gray-600 prose-strong:text-gray-900 prose-img:rounded-none"
+            class="space-y-5 text-base text-gray-600 leading-relaxed [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-gray-900 [&_h3]:pt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_strong]:text-gray-900 [&_blockquote]:border-l-4 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_blockquote]:italic"
             set:html={post.content}
           />
 
@@ -114,7 +128,7 @@ const { post } = Astro.props;
               sin compromiso.
             </p>
             <a
-              href="/#contacto"
+              href="/home#contacto"
               class="inline-block bg-primary hover:bg-primary-dark text-white px-10 py-4 rounded-sm font-bold text-xs uppercase tracking-widest transition-all"
             >
               Contactar Ahora
@@ -133,20 +147,15 @@ const { post } = Astro.props;
             </h4>
             <ul class="space-y-4">
               {
-                [
-                  "Consejos Legales",
-                  "Educación",
-                  "Capítulo 13",
-                  "Capítulo 7",
-                ].map((cat) => (
+                categories.map(([cat, count]) => (
                   <li>
                     <a
-                      href="#"
+                      href="/blog"
                       class="text-sm text-gray-600 hover:text-primary transition-colors flex justify-between items-center group"
                     >
                       {cat}
-                      <span class="text-[10px] bg-gray-50 px-2 py-1 rounded text-gray-400 group-hover:bg-primary/5 transition-colors">
-                        12
+                      <span class="text-[10px] bg-gray-50 px-2 py-1 rounded text-gray-400 group-hover:bg-primary/5 transition-colors tabular-nums">
+                        {count}
                       </span>
                     </a>
                   </li>
@@ -157,9 +166,7 @@ const { post } = Astro.props;
 
           <div class="bg-primary p-8 text-white relative overflow-hidden group">
             <div class="relative z-10">
-              <h4
-                class="text-xl font-bold tracking-tight mb-3 italic"
-              >
+              <h4 class="text-xl font-bold tracking-tight mb-3 italic">
                 ¿Cómo podemos ayudarle?
               </h4>
               <p class="text-white/80 text-sm mb-8 leading-relaxed">
@@ -167,7 +174,7 @@ const { post } = Astro.props;
                 patrimonio.
               </p>
               <a
-                href="tel:787-774-8434"
+                href="tel:+17876345208"
                 class="inline-flex items-center gap-3 font-bold text-sm tracking-widest uppercase hover:translate-x-2 transition-transform"
               >
                 Llamar Ahora
@@ -184,12 +191,3 @@ const { post } = Astro.props;
     </article>
   </div>
 </Layout>
-
-<style is:global>
-  /* Fix image aspect ratios in content if needed */
-  .prose img {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-  }
-</style>

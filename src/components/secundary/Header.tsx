@@ -143,6 +143,7 @@ export function Header({ transparentOnTop = false }: HeaderProps) {
               </SheetTrigger>
               <SheetContent
                 side="right"
+                data-lenis-prevent
                 className="w-[320px] bg-white border-l-gray-100 p-0 overflow-hidden"
               >
                 <div className="h-full flex flex-col">
