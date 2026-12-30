@@ -1,6 +1,11 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { getBlogPosts } from "../../data/blog";
+import {
+  getBlogPosts,
+  type BlogFaq,
+  type BlogPost,
+  type BlogSource,
+} from "../../data/blog";
 import {
   Calendar,
   User,
@@ -21,37 +26,41 @@ import {
 } from "../../lib/seo";
 
 export function getStaticPaths() {
-  const posts = getBlogPosts();
-  return posts.map((post) => ({
+  const posts: BlogPost[] = getBlogPosts();
+  return posts.map((post: BlogPost) => ({
     params: { slug: post.slug },
     props: { post },
   }));
 }
 
+interface Props {
+  post: BlogPost;
+}
+
 const { post } = Astro.props;
-const allPosts = getBlogPosts();
+const allPosts: BlogPost[] = getBlogPosts();
 
 const categoryCounts = new Map<string, number>();
 for (const item of allPosts) {
   categoryCounts.set(item.category, (categoryCounts.get(item.category) || 0) + 1);
 }
-const categories = Array.from(categoryCounts.entries());
+const categories: Array<[string, number]> = Array.from(categoryCounts.entries());
 
-const pillarPost = post.pillarSlug
-  ? allPosts.find((p) => p.slug === post.pillarSlug)
+const pillarPost: BlogPost | undefined = post.pillarSlug
+  ? allPosts.find((p: BlogPost) => p.slug === post.pillarSlug)
   : undefined;
 
-const relatedPosts = (() => {
+const relatedPosts: BlogPost[] = (() => {
   const bySlug = (post.relatedSlugs || [])
-    .map((slug) => allPosts.find((p) => p.slug === slug))
-    .filter((p): p is (typeof allPosts)[number] => Boolean(p && p.slug !== post.slug));
+    .map((slug: string) => allPosts.find((p: BlogPost) => p.slug === slug))
+    .filter((p: BlogPost | undefined): p is BlogPost => Boolean(p && p.slug !== post.slug));
 
   if (bySlug.length >= 2) return bySlug.slice(0, 3);
 
   const fallback = allPosts.filter(
-    (p) =>
+    (p: BlogPost) =>
       p.slug !== post.slug &&
-      !bySlug.some((existing) => existing.slug === p.slug)
+      !bySlug.some((existing: BlogPost) => existing.slug === p.slug)
   );
   return [...bySlug, ...fallback].slice(0, 3);
 })();
@@ -260,7 +269,7 @@ const keywordsList = [
                 </h2>
               </div>
               <div class="divide-y divide-gray-200 border-y border-gray-200">
-                {post.faqs.map((faq, idx) => (
+                {post.faqs.map((faq: BlogFaq, idx: number) => (
                   <details class="group py-5" open={idx === 0}>
                     <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-gray-900 text-base hover:text-primary transition-colors">
                       <span>{faq.question}</span>
@@ -288,7 +297,7 @@ const keywordsList = [
                 Fuentes Jurídicas y Oficiales
               </h2>
               <ul class="space-y-2.5">
-                {post.sources.map((source) => (
+                {post.sources.map((source: BlogSource) => (
                   <li>
                     <a
                       href={source.url}
@@ -354,7 +363,7 @@ const keywordsList = [
                 Artículos Relacionados
               </h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {relatedPosts.slice(0, 2).map((rel) => (
+                {relatedPosts.slice(0, 2).map((rel: BlogPost) => (
                   <a
                     href={`/blog/${rel.slug}`}
                     class="group p-6 bg-white border border-gray-200 hover:border-primary/40 rounded-xl transition-all flex flex-col"

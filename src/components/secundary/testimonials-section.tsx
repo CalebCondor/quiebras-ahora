@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -46,18 +45,12 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonios"
-      className="py-8 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden"
+      className="py-12 lg:py-16 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden"
     >
       <div className="container mx-auto max-w-7xl">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <div className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-primary uppercase bg-primary/5 rounded-full">
+        <div className="text-center mb-12">
+          <div className="inline-block px-4 py-1.5 mb-5 text-xs font-bold tracking-widest text-primary uppercase bg-primary/5 rounded-full">
             Testimonios
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.18] text-gray-900 mb-4 text-balance">
@@ -68,7 +61,7 @@ export function TestimonialsSection() {
             La confianza de nuestros representados es nuestro mayor respaldo en
             el Tribunal de Quiebras.
           </p>
-        </motion.div>
+        </div>
 
         {/* Testimonials Carousel / Grid */}
         <div className="relative">
@@ -80,18 +73,12 @@ export function TestimonialsSection() {
             className="w-full"
           >
             <CarouselContent className="-ml-4">
-              {testimonials.map((testimonial, index) => (
+              {testimonials.map((testimonial) => (
                 <CarouselItem
                   key={testimonial.name}
                   className="pl-4 basis-full md:basis-1/2 lg:basis-1/3"
                 >
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className="h-full p-2"
-                  >
+                  <div className="h-full p-2">
                     <Card className="h-full bg-white border-primary/10 hover:border-primary/30 transition-all duration-500 shadow-sm hover:shadow-xl rounded-none relative overflow-hidden group">
                       {/* Decorative Gradient */}
                       <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full -mr-12 -mt-12 transition-transform duration-500 group-hover:scale-150" />
@@ -137,7 +124,7 @@ export function TestimonialsSection() {
                         </div>
                       </CardContent>
                     </Card>
-                  </motion.div>
+                  </div>
                 </CarouselItem>
               ))}
             </CarouselContent>

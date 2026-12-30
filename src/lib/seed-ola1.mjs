@@ -73,8 +73,9 @@ const OLA_1_ARTICLES = [
     legalReviewer: "",
     legalReviewerCredentials: "",
     readingTime: 6,
-    image: "",
-    imageAlt: "",
+    image: "/uploads/blog/capitulo-7-vs-capitulo-13-puerto-rico.webp",
+    imageAlt:
+      "Abogado especialista analizando opciones de Capítulo 7 y Capítulo 13 en Puerto Rico",
     category: "Fundamentos y Comparación",
     primaryKeyword: "capítulo 7 vs capítulo 13 Puerto Rico",
     secondaryKeywords: [
@@ -202,8 +203,9 @@ const OLA_1_ARTICLES = [
     legalReviewer: "",
     legalReviewerCredentials: "",
     readingTime: 6,
-    image: "",
-    imageAlt: "",
+    image: "/uploads/blog/proteger-casa-hogar-seguro-quiebra-puerto-rico.webp",
+    imageAlt:
+      "Casa y llaves representando la protección de vivienda bajo la Ley de Hogar Seguro en Puerto Rico",
     category: "Protección de Bienes y Crisis",
     primaryKeyword: "proteger mi casa en quiebra Puerto Rico",
     secondaryKeywords: [
@@ -319,8 +321,9 @@ const OLA_1_ARTICLES = [
     legalReviewer: "",
     legalReviewerCredentials: "",
     readingTime: 6,
-    image: "",
-    imageAlt: "",
+    image: "/uploads/blog/ejecucion-hipotecaria-capitulo-13-puerto-rico.webp",
+    imageAlt:
+      "Propiedades inmobiliarias y defensa legal frente a ejecución hipotecaria bajo Capítulo 13",
     category: "Protección de Bienes y Crisis",
     primaryKeyword: "detener ejecución hipotecaria Puerto Rico",
     secondaryKeywords: [
@@ -419,8 +422,10 @@ const OLA_1_ARTICLES = [
     legalReviewer: "",
     legalReviewerCredentials: "",
     readingTime: 5,
-    image: "",
-    imageAlt: "",
+    image:
+      "/uploads/blog/embargo-salario-cuenta-bancaria-quiebra-puerto-rico.webp",
+    imageAlt:
+      "Revisión de ingresos, cuentas y documentos financieros ante un embargo en Puerto Rico",
     category: "Protección de Bienes y Crisis",
     primaryKeyword: "embargo de salario Puerto Rico deudas",
     secondaryKeywords: [
@@ -545,8 +550,9 @@ const OLA_1_ARTICLES = [
     legalReviewer: "",
     legalReviewerCredentials: "",
     readingTime: 6,
-    image: "",
-    imageAlt: "",
+    image: "/uploads/blog/como-elegir-abogado-quiebras-puerto-rico.webp",
+    imageAlt:
+      "Apretón de manos representando confianza al elegir un abogado de quiebras en Puerto Rico",
     category: "Elegir Abogado",
     primaryKeyword: "abogado de quiebras Puerto Rico",
     secondaryKeywords: [
