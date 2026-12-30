@@ -1,15 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Hero from "@/components/Hero.astro";
-import AboutUs from "../components/AboutUs.astro";
-import WhoShout from "../components/secundary/who-shout.astro";
-import Services from "../components/secundary/Services.astro";
-import { TestimonialsSection } from "@/components/secundary/testimonials-section";
-import BlogPreview from "../components/secundary/BlogPreview.astro";
-import OfficesSection from "../components/secundary/Offices.astro";
 import OfficesIndex from "../components/secundary/OfficesIndex.astro";
+import { buildFaqSchema } from "../lib/seo";
 ---
 
-<Layout>
+<Layout
+  title="Quiebras Ahora | Oficinas y Consulta Gratis de Quiebras en Puerto Rico"
+  description="Llame y obtenga una orientación gratuita y sin compromiso sobre quiebras Capítulo 7 y Capítulo 13 en Puerto Rico. Oficinas en San Juan (Área Metro), Bayamón y Caguas."
+  canonical="/"
+  jsonLd={buildFaqSchema()}
+>
   <OfficesIndex />
 </Layout>

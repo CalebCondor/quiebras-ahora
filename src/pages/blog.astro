@@ -1,9 +1,25 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import BlogSection from "../components/secundary/Blog.astro";
+import { getBlogPosts } from "../data/blog";
+import { buildBlogIndexSchema, buildBreadcrumbSchema } from "../lib/seo";
+
+const posts = getBlogPosts();
+const jsonLd = [
+  buildBlogIndexSchema(posts),
+  buildBreadcrumbSchema([
+    { name: "Inicio", url: "/home" },
+    { name: "Blog Legal", url: "/blog" },
+  ]),
+];
 ---
 
-<Layout>
+<Layout
+  title="Blog Legal sobre Quiebras en Puerto Rico | Quiebras Ahora"
+  description="Artículos, guías y consejos legales de nuestros abogados especialistas en quiebras en Puerto Rico: Capítulo 7, Capítulo 13, Ley del Hogar Seguro y recuperación financiera."
+  canonical="/blog"
+  jsonLd={jsonLd}
+>
   <div class="pt-32 pb-0 bg-gray-50/30">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-8">
       <div class="mb-0">

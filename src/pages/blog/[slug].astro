@@ -2,6 +2,11 @@
 import Layout from "../../layouts/Layout.astro";
 import { getBlogPosts } from "../../data/blog";
 import { Calendar, User, ArrowLeft, Share2 } from "@lucide/astro";
+import {
+  buildBlogPostingSchema,
+  buildBreadcrumbSchema,
+  parseSpanishDateToIso,
+} from "../../lib/seo";
 
 export function getStaticPaths() {
   const posts = getBlogPosts();
@@ -19,9 +24,30 @@ for (const item of allPosts) {
   categoryCounts.set(item.category, (categoryCounts.get(item.category) || 0) + 1);
 }
 const categories = Array.from(categoryCounts.entries());
+const publishedIso = parseSpanishDateToIso(post.date);
+const jsonLd = [
+  buildBlogPostingSchema(post),
+  buildBreadcrumbSchema([
+    { name: "Inicio", url: "/home" },
+    { name: "Blog", url: "/blog" },
+    { name: post.title, url: `/blog/${post.slug}` },
+  ]),
+];
 ---
 
-<Layout>
+<Layout
+  title={`${post.title} | Blog Quiebras Ahora`}
+  description={post.excerpt}
+  canonical={`/blog/${post.slug}`}
+  image={post.image || undefined}
+  imageAlt={post.title}
+  type="article"
+  author={post.author}
+  section={post.category}
+  publishedTime={publishedIso}
+  keywords={`${post.category}, quiebras Puerto Rico, ${post.title}, Quiebras Ahora`}
+  jsonLd={jsonLd}
+>
   <div class="pt-32 pb-24 bg-white">
     <article class="max-w-[1000px] mx-auto px-8">
       <!-- Breadcrumb / Back Link -->

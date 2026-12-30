@@ -7,9 +7,24 @@ import { TestimonialsSection } from "@/components/secundary/testimonials-section
 import BlogPreview from "../components/secundary/BlogPreview.astro";
 import ContactForm from "../components/secundary/ContactForm.astro";
 import OfficesSection from "../components/secundary/Offices.astro";
+import { buildBreadcrumbSchema, buildFaqSchema } from "../lib/seo";
+
+const jsonLd = [
+  buildFaqSchema(),
+  buildBreadcrumbSchema([
+    { name: "Inicio", url: "/" },
+    { name: "Bufete Quiebras Ahora", url: "/home" },
+  ]),
+];
 ---
 
-<Layout transparentHeader={true}>
+<Layout
+  transparentHeader={true}
+  title="Quiebras Ahora | Abogados de Quiebras en Puerto Rico (Capítulo 7 y 13)"
+  description="Más de 33 años de experiencia en derecho de quiebras en Puerto Rico. Lcdo. Ángel M. Egozcue, CPA y Lcda. Ada N. Henriquez. Liquidación (Cap. 7) y reorganización (Cap. 13). Consulta inicial gratis."
+  canonical="/home"
+  jsonLd={jsonLd}
+>
   <Hero />
   <AboutUs />
   <Services />

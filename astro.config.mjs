@@ -4,6 +4,7 @@ import react from "@astrojs/react";
 import { blogAdminApiPlugin } from "./src/lib/blog-admin-plugin.mjs";
 
 export default defineConfig({
+  site: "https://quiebrasahora.com",
   integrations: [react()],
   vite: {
     resolve: {
