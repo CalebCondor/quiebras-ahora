@@ -1,8 +1,20 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getBlogPosts } from "../../data/blog";
-import { Calendar, User, ArrowLeft, Share2 } from "@lucide/astro";
 import {
+  Calendar,
+  User,
+  ArrowLeft,
+  ArrowRight,
+  Share2,
+  Clock,
+  ShieldCheck,
+  ExternalLink,
+  BookOpen,
+  Scale,
+} from "@lucide/astro";
+import {
+  buildArticleFaqSchema,
   buildBlogPostingSchema,
   buildBreadcrumbSchema,
   parseSpanishDateToIso,
@@ -24,7 +36,29 @@ for (const item of allPosts) {
   categoryCounts.set(item.category, (categoryCounts.get(item.category) || 0) + 1);
 }
 const categories = Array.from(categoryCounts.entries());
+
+const pillarPost = post.pillarSlug
+  ? allPosts.find((p) => p.slug === post.pillarSlug)
+  : undefined;
+
+const relatedPosts = (() => {
+  const bySlug = (post.relatedSlugs || [])
+    .map((slug) => allPosts.find((p) => p.slug === slug))
+    .filter((p): p is (typeof allPosts)[number] => Boolean(p && p.slug !== post.slug));
+
+  if (bySlug.length >= 2) return bySlug.slice(0, 3);
+
+  const fallback = allPosts.filter(
+    (p) =>
+      p.slug !== post.slug &&
+      !bySlug.some((existing) => existing.slug === p.slug)
+  );
+  return [...bySlug, ...fallback].slice(0, 3);
+})();
+
 const publishedIso = parseSpanishDateToIso(post.date);
+const modifiedIso = parseSpanishDateToIso(post.updatedDate || post.date);
+const articleFaqSchema = buildArticleFaqSchema(post);
 const jsonLd = [
   buildBlogPostingSchema(post),
   buildBreadcrumbSchema([
@@ -32,43 +66,72 @@ const jsonLd = [
     { name: "Blog", url: "/blog" },
     { name: post.title, url: `/blog/${post.slug}` },
   ]),
+  ...(articleFaqSchema ? [articleFaqSchema] : []),
 ];
+
+const keywordsList = [
+  post.primaryKeyword,
+  ...(post.secondaryKeywords || []),
+  post.category,
+  "quiebras Puerto Rico",
+  "Quiebras Ahora",
+].filter(Boolean);
 ---
 
 <Layout
-  title={`${post.title} | Blog Quiebras Ahora`}
+  title={`${post.title} | Quiebras Ahora`}
   description={post.excerpt}
   canonical={`/blog/${post.slug}`}
   image={post.image || undefined}
-  imageAlt={post.title}
+  imageAlt={post.imageAlt || post.title}
   type="article"
   author={post.author}
   section={post.category}
   publishedTime={publishedIso}
-  keywords={`${post.category}, quiebras Puerto Rico, ${post.title}, Quiebras Ahora`}
+  modifiedTime={modifiedIso}
+  keywords={keywordsList.join(", ")}
   jsonLd={jsonLd}
 >
   <div class="pt-32 pb-24 bg-white">
-    <article class="max-w-[1000px] mx-auto px-8">
+    <article class="max-w-[1060px] mx-auto px-6 sm:px-8">
       <!-- Breadcrumb / Back Link -->
+      <nav aria-label="Breadcrumb" class="mb-10 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+        <a href="/home" class="hover:text-primary transition-colors">Inicio</a>
+        <span>/</span>
+        <a href="/blog" class="hover:text-primary transition-colors">Blog</a>
+        <span>/</span>
+        <span class="text-gray-900 font-medium line-clamp-1">{post.title}</span>
+      </nav>
+
       <a
         href="/blog"
-        class="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-xs mb-12 hover:-translate-x-2 transition-transform"
+        class="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-xs mb-10 hover:-translate-x-1 transition-transform"
       >
         <ArrowLeft class="w-4 h-4" />
         Volver al Blog
       </a>
 
       <!-- Header Section -->
-      <header class="mb-14">
-        <div
-          class="inline-block px-4 py-1.5 mb-8 text-[11px] font-bold tracking-[0.25em] text-primary uppercase bg-primary/5 rounded-full"
-        >
-          {post.category}
+      <header class="mb-12">
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span
+            class="inline-block px-4 py-1.5 text-[11px] font-bold tracking-[0.22em] text-primary uppercase bg-primary-light rounded-full"
+          >
+            {post.category}
+          </span>
+          {post.isPillar && (
+            <span class="inline-block px-3.5 py-1.5 text-[10px] font-bold tracking-[0.18em] text-white uppercase bg-surface-dark rounded-full">
+              Guía Pilar
+            </span>
+          )}
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500">
+            <Clock class="w-3.5 h-3.5" />
+            {post.readingTime || 4} min de lectura
+          </span>
         </div>
 
         <h1
-          class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 leading-[1.16] mb-6 text-balance"
+          class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 leading-[1.15] mb-6 text-balance"
         >
           {post.title}
         </h1>
@@ -77,38 +140,64 @@ const jsonLd = [
           {post.excerpt}
         </p>
 
+        <!-- E-E-A-T Author, Reviewer & Dates Bar -->
         <div
-          class="flex flex-wrap items-center gap-8 py-8 border-y border-gray-100"
+          class="flex flex-wrap items-center gap-x-8 gap-y-5 py-6 border-y border-gray-100"
         >
           <div class="flex items-center gap-3">
             <div
-              class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center"
+              class="w-11 h-11 bg-gray-100 rounded-full flex items-center justify-center shrink-0"
             >
-              <User class="w-6 h-6 text-gray-400" />
+              <User class="w-5 h-5 text-gray-500" />
             </div>
             <div>
-              <p
-                class="text-[10px] uppercase tracking-widest text-gray-400 font-bold"
-              >
+              <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">
                 Autor
               </p>
               <p class="text-gray-900 font-bold text-sm">{post.author}</p>
+              {post.authorCredentials && (
+                <p class="text-xs text-gray-500">{post.authorCredentials}</p>
+              )}
             </div>
           </div>
 
+          {post.legalReviewer && (
+            <div class="flex items-center gap-3">
+              <div
+                class="w-11 h-11 bg-primary-light rounded-full flex items-center justify-center shrink-0"
+              >
+                <ShieldCheck class="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-widest text-primary font-bold">
+                  Revisión Jurídica
+                </p>
+                <p class="text-gray-900 font-bold text-sm">{post.legalReviewer}</p>
+                {post.legalReviewerCredentials && (
+                  <p class="text-xs text-gray-500">{post.legalReviewerCredentials}</p>
+                )}
+              </div>
+            </div>
+          )}
+
           <div class="flex items-center gap-3">
             <div
-              class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center"
+              class="w-11 h-11 bg-gray-100 rounded-full flex items-center justify-center shrink-0"
             >
-              <Calendar class="w-6 h-6 text-gray-400" />
+              <Calendar class="w-5 h-5 text-gray-500" />
             </div>
             <div>
-              <p
-                class="text-[10px] uppercase tracking-widest text-gray-400 font-bold"
-              >
-                Fecha
+              <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">
+                {post.updatedDate ? "Publicado / Actualizado" : "Fecha"}
               </p>
-              <p class="text-gray-900 font-bold text-sm">{post.date}</p>
+              <p class="text-gray-900 font-bold text-sm">
+                {post.date}
+                {post.updatedDate && post.updatedDate !== post.date && (
+                  <span class="font-medium text-gray-500">
+                    {" "}· Act. {post.updatedDate}
+                  </span>
+                )}
+              </p>
             </div>
           </div>
 
@@ -125,49 +214,199 @@ const jsonLd = [
 
       <!-- Featured Image (when uploaded) -->
       {post.image && (
-        <div class="relative h-[340px] md:h-[520px] mb-16 overflow-hidden shadow-xl">
+        <div class="relative h-[300px] sm:h-[420px] md:h-[500px] mb-12 overflow-hidden shadow-xl">
           <img
             src={post.image}
-            alt={post.title}
+            alt={post.imageAlt || post.title}
             class="w-full h-full object-cover"
           />
         </div>
       )}
 
       <!-- Content Section -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
-        <div class="lg:col-span-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+        <div class="lg:col-span-8 space-y-12">
+          <!-- GEO Direct Answer Box (45-60 words summary) -->
+          {post.directAnswer && (
+            <section
+              aria-label="Respuesta directa"
+              class="p-6 sm:p-7 bg-surface-light border border-border border-l-4 border-l-primary rounded-r-xl"
+            >
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-primary mb-2.5 flex items-center gap-2">
+                <Scale class="w-4 h-4" />
+                Respuesta Directa
+              </p>
+              <p class="text-gray-800 text-[15px] sm:text-base leading-relaxed font-medium">
+                {post.directAnswer}
+              </p>
+            </section>
+          )}
+
+          <!-- Main HTML Body -->
           <div
-            class="space-y-5 text-base text-gray-600 leading-relaxed [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-gray-900 [&_h3]:pt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_strong]:text-gray-900 [&_blockquote]:border-l-4 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_blockquote]:italic"
+            class="article-body space-y-5 text-base text-gray-700 leading-relaxed"
             set:html={post.content}
           />
 
-          <!-- Simple Contact CTA at the end of post -->
-          <div class="mt-20 p-12 bg-gray-50 border-l-4 border-primary">
-            <h4
-              class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 mb-3"
+          <!-- Visible FAQ Section (synced with FAQPage JSON-LD) -->
+          {post.faqs && post.faqs.length > 0 && (
+            <section id="preguntas-frecuentes" class="pt-4">
+              <div class="mb-6">
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-primary mb-2">
+                  Preguntas Frecuentes
+                </p>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
+                  Dudas comunes sobre este tema
+                </h2>
+              </div>
+              <div class="divide-y divide-gray-200 border-y border-gray-200">
+                {post.faqs.map((faq, idx) => (
+                  <details class="group py-5" open={idx === 0}>
+                    <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-gray-900 text-base hover:text-primary transition-colors">
+                      <span>{faq.question}</span>
+                      <span class="w-6 h-6 rounded-full bg-gray-100 group-open:bg-primary group-open:text-white flex items-center justify-center text-sm shrink-0 transition-colors">
+                        +
+                      </span>
+                    </summary>
+                    <p class="mt-3.5 text-sm sm:text-[15px] text-gray-600 leading-relaxed pr-6">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <!-- Official Legal Sources (E-E-A-T) -->
+          {post.sources && post.sources.length > 0 && (
+            <section
+              aria-label="Fuentes jurídicas y oficiales"
+              class="p-6 sm:p-7 bg-gray-50 border border-gray-200/80 rounded-xl"
             >
-              ¿Necesita asesoría personalizada?
-            </h4>
-            <p class="text-gray-600 mb-8 leading-relaxed">
-              Cada situación financiera es única. Permítanos analizar su caso
-              sin compromiso.
+              <h2 class="text-sm font-bold uppercase tracking-[0.18em] text-gray-900 mb-4 flex items-center gap-2">
+                <BookOpen class="w-4 h-4 text-primary" />
+                Fuentes Jurídicas y Oficiales
+              </h2>
+              <ul class="space-y-2.5">
+                {post.sources.map((source) => (
+                  <li>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-start gap-2 text-sm text-gray-700 hover:text-primary transition-colors"
+                    >
+                      <ExternalLink class="w-3.5 h-3.5 mt-1 shrink-0 text-primary/70" />
+                      <span class="underline decoration-gray-300 underline-offset-4 hover:decoration-primary">
+                        {source.title}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <!-- YMYL Educational Disclaimer -->
+          <aside
+            aria-label="Aviso legal educativo"
+            class="p-5 bg-surface-light border border-gray-200 rounded-xl text-xs text-gray-500 leading-relaxed"
+          >
+            <strong class="text-gray-700">Aviso informativo:</strong> Este artículo
+            tiene fines estrictamente educativos e informativos sobre el derecho de
+            quiebras aplicable en Puerto Rico y no constituye asesoramiento legal
+            individualizado ni crea una relación abogado-cliente. Cada situación
+            financiera es distinta y las exenciones, tarifas o requisitos legales
+            pueden variar según el caso y la normativa vigente.
+          </aside>
+
+          <!-- Contextual Contact CTA -->
+          <div class="p-8 sm:p-10 bg-surface-dark text-white border-l-4 border-primary rounded-r-xl">
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white mb-3">
+              ¿Necesita evaluar su caso con un abogado en Puerto Rico?
+            </h3>
+            <p class="text-white/75 mb-7 leading-relaxed text-sm sm:text-base">
+              En Quiebras Ahora analizamos su situación con total confidencialidad.
+              Si la quiebra no es la mejor alternativa para usted, se lo diremos
+              con transparencia.
             </p>
-            <a
-              href="/home#contacto"
-              class="inline-block bg-primary hover:bg-primary-dark text-white px-10 py-4 rounded-sm font-bold text-xs uppercase tracking-widest transition-all"
-            >
-              Contactar Ahora
-            </a>
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href={post.ctaHref || "/home#contacto"}
+                class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-widest transition-all"
+              >
+                {post.ctaLabel || "Coordinar Consulta Gratis"}
+                <ArrowRight class="w-4 h-4" />
+              </a>
+              <a
+                href="tel:+17876345208"
+                class="inline-flex items-center gap-2 text-white/85 hover:text-white text-xs font-bold uppercase tracking-widest"
+              >
+                Llamar: +1 (787) 634-5208
+              </a>
+            </div>
           </div>
+
+          <!-- Internal Linking: Related Articles -->
+          {relatedPosts.length > 0 && (
+            <section class="pt-4">
+              <h2 class="text-xl font-bold tracking-tight text-gray-900 mb-6">
+                Artículos Relacionados
+              </h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {relatedPosts.slice(0, 2).map((rel) => (
+                  <a
+                    href={`/blog/${rel.slug}`}
+                    class="group p-6 bg-white border border-gray-200 hover:border-primary/40 rounded-xl transition-all flex flex-col"
+                  >
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-primary mb-2">
+                      {rel.category}
+                    </span>
+                    <h3 class="text-base font-bold text-gray-900 group-hover:text-primary transition-colors leading-snug mb-2">
+                      {rel.title}
+                    </h3>
+                    <p class="text-xs text-gray-600 line-clamp-2 mb-4">
+                      {rel.excerpt}
+                    </p>
+                    <span class="mt-auto inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-primary">
+                      Leer guía
+                      <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
 
-        <!-- Sidebar / Related Info -->
-        <aside class="lg:col-span-4 space-y-12">
-          <div class="bg-white border border-gray-100 p-8">
-            <h4
-              class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2"
-            >
+        <!-- Sidebar -->
+        <aside class="lg:col-span-4 space-y-8">
+          {pillarPost && (
+            <div class="bg-surface-light border border-border p-6 rounded-xl">
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-2">
+                Guía Principal del Tema
+              </p>
+              <a
+                href={`/blog/${pillarPost.slug}`}
+                class="block text-base font-bold text-gray-900 hover:text-primary transition-colors leading-snug mb-2"
+              >
+                {pillarPost.title}
+              </a>
+              <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                {pillarPost.excerpt}
+              </p>
+              <a
+                href={`/blog/${pillarPost.slug}`}
+                class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary"
+              >
+                Ver guía completa
+                <ArrowRight class="w-3.5 h-3.5" />
+              </a>
+            </div>
+          )}
+
+          <div class="bg-white border border-gray-100 p-7 rounded-xl">
+            <h4 class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
               <span class="w-1.5 h-6 bg-primary"></span>
               Categorías
             </h4>
@@ -190,21 +429,21 @@ const jsonLd = [
             </ul>
           </div>
 
-          <div class="bg-primary p-8 text-white relative overflow-hidden group">
+          <div class="bg-primary p-8 text-white relative overflow-hidden group rounded-xl">
             <div class="relative z-10">
               <h4 class="text-xl font-bold tracking-tight mb-3 italic">
                 ¿Cómo podemos ayudarle?
               </h4>
-              <p class="text-white/80 text-sm mb-8 leading-relaxed">
-                Nuestros abogados expertos están listos para defender su
-                patrimonio.
+              <p class="text-white/85 text-sm mb-7 leading-relaxed">
+                Más de 33 años defendiendo el patrimonio de familias y negocios en
+                Puerto Rico. Consulta inicial gratis.
               </p>
               <a
                 href="tel:+17876345208"
                 class="inline-flex items-center gap-3 font-bold text-sm tracking-widest uppercase hover:translate-x-2 transition-transform"
               >
-                Llamar Ahora
-                <ArrowLeft class="w-4 h-4 rotate-180" />
+                +1 (787) 634-5208
+                <ArrowRight class="w-4 h-4" />
               </a>
             </div>
             <div
@@ -217,3 +456,89 @@ const jsonLd = [
     </article>
   </div>
 </Layout>
+
+<style is:global>
+  .article-body h2 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.015em;
+  }
+
+  .article-body h3 {
+    font-size: 1.175rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .article-body ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .article-body ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .article-body strong {
+    color: #111827;
+    font-weight: 600;
+  }
+
+  .article-body blockquote {
+    border-left: 4px solid var(--primary);
+    background-color: #fafafa;
+    padding: 1rem 1.25rem;
+    font-style: italic;
+    color: #374151;
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+
+  .article-body a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.875rem;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .article-body thead th {
+    background-color: #0f0f0f;
+    color: #ffffff;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .article-body tbody td {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0.75rem 1rem;
+    vertical-align: top;
+    color: #374151;
+  }
+
+  .article-body tbody tr:nth-child(even) td {
+    background-color: #fafafa;
+  }
+</style>

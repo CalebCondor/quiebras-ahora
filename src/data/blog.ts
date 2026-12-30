@@ -1,16 +1,13 @@
-import { getAllPosts, getPostBySlug } from "../lib/blog-db.mjs";
+import {
+  getAllPosts,
+  getPostBySlug,
+  type BlogFaq,
+  type BlogPostRecord,
+  type BlogSource,
+} from "../lib/blog-db.mjs";
 
-export interface BlogPost {
-  id?: number;
-  slug: string;
-  title: string;
-  excerpt: string;
-  content: string;
-  date: string;
-  author: string;
-  image: string;
-  category: string;
-}
+export type { BlogFaq, BlogSource };
+export type BlogPost = BlogPostRecord;
 
 export function getBlogPosts(): BlogPost[] {
   return getAllPosts();

@@ -116,19 +116,36 @@ export function stripHtml(html: string): string {
 export function parseSpanishDateToIso(dateStr: string): string | undefined {
   const months: Record<string, string> = {
     ene: "01",
+    enero: "01",
     feb: "02",
+    febrero: "02",
     mar: "03",
+    marzo: "03",
     abr: "04",
+    abril: "04",
     may: "05",
+    mayo: "05",
     jun: "06",
+    junio: "06",
     jul: "07",
+    julio: "07",
     ago: "08",
+    agosto: "08",
     sep: "09",
+    sept: "09",
+    septiembre: "09",
     oct: "10",
+    octubre: "10",
     nov: "11",
+    noviembre: "11",
     dic: "12",
+    diciembre: "12",
   };
-  const match = dateStr.trim().match(/^(\d{1,2})\s+([a-zA-Záéíóú]+)\s+(\d{4})$/i);
+  const normalizedDate = dateStr
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+  const match = normalizedDate.match(/^(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})$/i);
   if (!match) return undefined;
   const day = match[1].padStart(2, "0");
   const monthKey = match[2].slice(0, 3).toLowerCase();
@@ -318,6 +335,12 @@ export function buildBlogPostingSchema(post: BlogPost) {
   const url = toAbsoluteUrl(`/blog/${post.slug}`);
   const plainText = stripHtml(post.content);
   const wordCount = plainText ? plainText.split(/\s+/).length : undefined;
+  const datePublished = parseSpanishDateToIso(post.date);
+  const dateModified = parseSpanishDateToIso(post.updatedDate || post.date);
+  const allKeywords = [
+    post.primaryKeyword,
+    ...(post.secondaryKeywords || []),
+  ].filter(Boolean);
 
   return {
     "@context": "https://schema.org",
@@ -332,20 +355,54 @@ export function buildBlogPostingSchema(post: BlogPost) {
     articleSection: post.category,
     inLanguage: "es-PR",
     wordCount,
-    datePublished: parseSpanishDateToIso(post.date),
+    ...(allKeywords.length > 0 ? { keywords: allKeywords.join(", ") } : {}),
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
     image: toAbsoluteUrl(post.image || DEFAULT_OG_IMAGE),
     author: {
       "@type": "Person",
       name: post.author,
+      ...(post.authorCredentials ? { jobTitle: post.authorCredentials } : {}),
     },
+    ...(post.legalReviewer
+      ? {
+          reviewedBy: {
+            "@type": "Person",
+            name: post.legalReviewer,
+            ...(post.legalReviewerCredentials
+              ? { jobTitle: post.legalReviewerCredentials }
+              : {}),
+          },
+        }
+      : {}),
+    ...(post.sources && post.sources.length > 0
+      ? { citation: post.sources.map((s) => s.url) }
+      : {}),
     publisher: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
+      url: `${SITE_URL}/`,
       logo: {
         "@type": "ImageObject",
         url: toAbsoluteUrl("/images/logo.png"),
       },
     },
+  };
+}
+
+export function buildArticleFaqSchema(post: BlogPost) {
+  if (!post.faqs || post.faqs.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: post.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
   };
 }

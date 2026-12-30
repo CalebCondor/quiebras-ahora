@@ -16,17 +16,38 @@ export const GET: APIRoute = () => {
   const posts = getBlogPosts();
 
   const articlesSection = posts
-    .map(
-      (post) => `### ${post.title}
+    .map((post) => {
+      const faqBlock =
+        post.faqs && post.faqs.length > 0
+          ? `\n#### Preguntas Frecuentes\n${post.faqs
+              .map((f) => `- **${f.question}** ${f.answer}`)
+              .join("\n")}\n`
+          : "";
+      const sourcesBlock =
+        post.sources && post.sources.length > 0
+          ? `\n#### Fuentes Oficiales\n${post.sources
+              .map((s) => `- [${s.title}](${s.url})`)
+              .join("\n")}\n`
+          : "";
+
+      return `### ${post.title}
 - **URL:** ${toAbsoluteUrl(`/blog/${post.slug}`)}
 - **Categoría:** ${post.category}
-- **Autor:** ${post.author}
-- **Fecha:** ${post.date}
-- **Resumen:** ${post.excerpt}
+- **Autor:** ${post.author}${post.authorCredentials ? ` (${post.authorCredentials})` : ""}${
+        post.legalReviewer
+          ? `\n- **Revisado jurídicamente por:** ${post.legalReviewer}${post.legalReviewerCredentials ? ` (${post.legalReviewerCredentials})` : ""}`
+          : ""
+      }
+- **Fecha de publicación:** ${post.date}${post.updatedDate ? ` · **Última actualización:** ${post.updatedDate}` : ""}
+- **Resumen:** ${post.excerpt}${
+        post.directAnswer
+          ? `\n- **Respuesta directa:** ${post.directAnswer}`
+          : ""
+      }
 
 ${stripHtml(post.content)}
-`
-    )
+${faqBlock}${sourcesBlock}`;
+    })
     .join("\n---\n\n");
 
   const content = `# ${SITE_NAME} — Documentación Completa (GEO / LLMs)

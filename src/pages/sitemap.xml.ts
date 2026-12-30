@@ -23,7 +23,7 @@ export const GET: APIRoute = () => {
 
   const blogEntries = posts.map((post) => ({
     loc: toAbsoluteUrl(`/blog/${post.slug}`),
-    lastmod: parseSpanishDateToIso(post.date) || today,
+    lastmod: parseSpanishDateToIso(post.updatedDate || post.date) || today,
     changefreq: "monthly",
     priority: "0.8",
   }));

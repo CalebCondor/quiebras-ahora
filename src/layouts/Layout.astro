@@ -28,6 +28,7 @@ interface Props {
   noindex?: boolean;
   author?: string;
   publishedTime?: string;
+  modifiedTime?: string;
   section?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
@@ -44,6 +45,7 @@ const {
   noindex = false,
   author = "Quiebras Ahora — Bufete Lcdo. Ángel M. Egozcue & Lcda. Ada N. Henriquez",
   publishedTime,
+  modifiedTime,
   section,
   jsonLd,
 } = Astro.props;
@@ -110,6 +112,9 @@ const schemas = [buildLegalServiceSchema(), buildWebsiteSchema(), ...extraSchema
     )}
     {type === "article" && publishedTime && (
       <meta property="article:published_time" content={publishedTime} />
+    )}
+    {type === "article" && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime} />
     )}
 
     <!-- Twitter / X Cards -->
