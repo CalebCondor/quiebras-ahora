@@ -60,11 +60,11 @@ export function TestimonialsSection() {
           <div className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-primary uppercase bg-primary/5 rounded-full">
             Testimonios
           </div>
-          <h2 className="text-4xl sm:text-5xl font-['Playfair_Display'] text-gray-900 mb-6">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.18] text-gray-900 mb-4 text-balance">
             Lo que dicen nuestros{" "}
             <span className="text-primary italic">clientes</span>
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base text-gray-600 max-w-xl mx-auto leading-relaxed">
             La confianza de nuestros representados es nuestro mayor respaldo en
             el Tribunal de Quiebras.
           </p>
@@ -113,7 +113,7 @@ export function TestimonialsSection() {
                         </div>
 
                         {/* Content */}
-                        <p className="text-gray-700 leading-relaxed mb-8 text-lg grow">
+                        <p className="text-gray-700 leading-relaxed mb-6 text-[15px] sm:text-base grow">
                           &quot;{testimonial.content}&quot;
                         </p>
 

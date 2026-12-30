@@ -37,13 +37,12 @@ const offices = [
 
 <section class="py-12 pt-26 px-5 bg-gray-50">
   <!-- Header -->
-  <div class="text-center mb-10 px-2 max-w-4xl mx-auto">
-    <p class="text-gray-700 text-3xl md:text-5xl font-semibold leading-snug">
-      Llámenos y obtenga una <span class="text-primary font-bold"
+  <div class="text-center mb-10 px-2 max-w-3xl mx-auto">
+    <h1 class="text-gray-900 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2] text-balance">
+      Llámenos y obtenga una <span class="text-primary"
         >orientación gratuita</span
-      >
-      y sin compromiso
-    </p>
+      > y sin compromiso
+    </h1>
   </div>
 
   <!-- Offices List -->
@@ -52,25 +51,25 @@ const offices = [
       offices.map((office) => (
         <div class="bg-white overflow-hidden md:shadow-sm md:hover:shadow-md transition-shadow">
           <!-- City Name -->
-          <div class="px-6 pt-6 pb-2 text-center">
-            <h3 class="text-3xl font-['Georgia'] font-bold italic text-primary leading-tight">
+          <div class="px-6 pt-6 pb-1 text-center">
+            <h2 class="text-xl lg:text-2xl font-bold text-primary tracking-tight leading-tight">
               {office.city}
-            </h3>
+            </h2>
           </div>
 
           <!-- Main Phone -->
-          <div class="px-6 py-4 text-center">
+          <div class="px-6 py-3 text-center">
             <a
               href={`tel:${office.mainPhone.replace(/\D/g, "")}`}
-              class="block text-4xl font-light text-gray-900 tracking-tight font-['Montserrat'] hover:text-primary transition-colors"
+              class="block text-2xl lg:text-[1.75rem] font-semibold text-gray-900 tracking-tight tabular-nums whitespace-nowrap hover:text-primary transition-colors"
             >
               {office.mainPhone}
             </a>
           </div>
 
           <!-- Address -->
-          <div class="px-6 pb-4 text-center">
-            <p class="text-gray-500 text-xl font-['Montserrat'] leading-relaxed">{office.address}</p>
+          <div class="px-6 pb-5 text-center">
+            <p class="text-gray-500 text-sm sm:text-[15px] leading-snug">{office.address}</p>
           </div>
 
           <!-- Map Embed -->
@@ -86,32 +85,32 @@ const offices = [
           </div>
 
           <!-- Map Links -->
-          <div class="px-6 py-3 text-center border-t font-['Montserrat'] border-gray-100">
+          <div class="px-6 py-3 text-center border-t border-gray-100">
             <a
               href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(office.query)}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:underline text-base font-medium"
+              class="text-gray-600 hover:text-primary hover:underline text-sm font-medium transition-colors"
             >
               (Ver cómo llegar)
             </a>
           </div>
 
           <!-- WhatsApp Button -->
-          <div class="pb-8 pt-4 text-center whitespace-nowrap overflow-x-auto no-scrollbar">
-            <span class="text-gray-900 text-lg align-middle font-['Montserrat']">Puede escribirnos por</span>
+          <div class="px-4 pb-7 pt-3 flex flex-wrap items-center justify-center gap-2 text-center">
+            <span class="text-gray-700 text-sm font-medium">Puede escribirnos por</span>
             <a
               href={`https://api.whatsapp.com/send/?phone=${office.whatsapp}&text=Hola%2C+me+interesa+una+orientaci%C3%B3n+gratuita+sobre+quiebras+(${encodeURIComponent(office.city)})&type=phone_number&app_absent=0`}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 bg-[#34CD60] text-white px-2 py-1 rounded-[14px] hover:bg-[#1ebe5d] transition-all active:scale-95 shadow-sm align-middle"
+              class="inline-flex items-center gap-1.5 bg-[#34CD60] text-white px-3 py-1.5 rounded-[12px] hover:bg-[#1ebe5d] transition-all active:scale-95 shadow-sm"
             >
-              <span class="text-xl font-medium font-['Montserrat']">Whatsapp</span>
+              <span class="text-sm font-semibold">WhatsApp</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="currentColor"
-                class="w-6 h-6"
+                class="w-4 h-4 shrink-0"
               >
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
                 <path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.554 4.103 1.523 5.828L.057 23.885a.5.5 0 0 0 .606.625l6.248-1.634A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 0 1-5.031-1.384l-.36-.214-3.732.977.994-3.631-.235-.374A9.808 9.808 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" />

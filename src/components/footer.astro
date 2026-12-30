@@ -1,82 +1,87 @@
 ---
-import {
-  Facebook,
-  Twitter,
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  ArrowRight,
-} from "@lucide/astro";
-
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-[#0f0f0f] text-white pt-24 pb-12 border-t border-white/5">
+<footer class="bg-[#0f0f0f] text-white pt-20 pb-12 border-t border-white/5">
   <div class="max-w-[1400px] mx-auto px-8">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
       <!-- Brand Section -->
-      <div class="flex flex-col gap-8">
+      <div class="flex flex-col gap-5">
         <div class="flex items-center gap-3">
           <img
             src="/images/logo.png"
             alt="Quiebras Ahora Logo"
-            class="h-12 w-auto brightness-0 invert"
+            class="h-11 w-auto brightness-0 invert"
           />
         </div>
-     
-  
+        <p class="text-sm text-white/65 leading-relaxed">
+          Especialistas en asesoramiento de quiebras con más de 33 años de
+          experiencia en Puerto Rico.
+        </p>
       </div>
 
+      <!-- Site Map -->
       <div>
-        <h4 class="text-xl font-bold mb-8 relative inline-block">
-          Horario
-          <span class="absolute -bottom-2 left-0 w-12 h-1 bg-primary"></span>
+        <h4 class="text-base font-semibold tracking-wide mb-6 relative inline-block">
+          Mapa
+          <span class="absolute -bottom-2 left-0 w-10 h-0.5 bg-primary"></span>
         </h4>
-        <ul class="flex flex-col gap-6">
-          <li class="flex items-start gap-4 text-white/60">
-            
-            <span>Lunes a Viernes<br />8:00 AM - 5:00 PM</span>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="/home#inicio" class="hover:text-white transition-colors">Inicio</a></li>
+          <li><a href="/home#bufete" class="hover:text-white transition-colors">Bufete</a></li>
+          <li><a href="/home#servicios" class="hover:text-white transition-colors">Servicios</a></li>
+          <li><a href="/home#oficinas" class="hover:text-white transition-colors">Oficinas</a></li>
+          <li><a href="/blog" class="hover:text-white transition-colors">Blog</a></li>
+          <li><a href="/home#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Hours -->
+      <div>
+        <h4 class="text-base font-semibold tracking-wide mb-6 relative inline-block">
+          Horarios
+          <span class="absolute -bottom-2 left-0 w-10 h-0.5 bg-primary"></span>
+        </h4>
+        <ul class="flex flex-col gap-4 text-sm leading-relaxed">
+          <li class="text-white/70">
+            <strong class="font-medium text-white">Lunes a Viernes</strong><br />8:00 AM - 5:00 PM
           </li>
-          <li class="flex items-start gap-4 text-white/60">
-          
-            <span>Sábados<br />8:00 AM - 12:00 PM</span>
+          <li class="text-white/70">
+            <strong class="font-medium text-white">Sábados</strong><br />8:00 AM - 12:00 PM
+          </li>
+          <li class="text-white/70">
+            <strong class="font-medium text-white">Domingos</strong><br />Cerrado
           </li>
         </ul>
       </div>
+
       <!-- Contact Info -->
       <div>
-        <h4 class="text-xl font-bold mb-8 relative inline-block">
+        <h4 class="text-base font-semibold tracking-wide mb-6 relative inline-block">
           Contacto
-          <span class="absolute -bottom-2 left-0 w-12 h-1 bg-primary"></span>
+          <span class="absolute -bottom-2 left-0 w-10 h-0.5 bg-primary"></span>
         </h4>
-        <ul class="flex flex-col gap-6">
-          <li class="flex items-start gap-4 text-white/60">
-          
-            <span
-              >Sedes en San Juan, <br />Bayamón y Caguas<br />Puerto Rico</span
-            >
+        <ul class="flex flex-col gap-4 text-sm leading-relaxed">
+          <li class="text-white/70">
+            Sedes en San Juan, Bayamón, Caguas y Arecibo<br />Puerto Rico
           </li>
-          <li
-            class="flex items-center gap-4 text-white/60 hover:text-white transition-colors cursor-pointer"
-          >
-            <a href="tel:7877874747" class="flex items-center gap-4">
-              
-              <span>(787) 787-4747</span>
+          <li class="text-white/80 hover:text-white transition-colors">
+            <a href="tel:+17876345208" class="font-semibold tabular-nums">
+              +1 (787) 634-5208
             </a>
           </li>
         </ul>
       </div>
-
-  
     </div>
 
     <!-- Bottom Bar -->
     <div
-      class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 text-[0.9rem] text-white/40"
+      class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/50"
     >
-      <p>© {currentYear} Quiebras Ahora. Todos los derechos reservados.</p>
+      <p>
+        Quiebras Ahora © {currentYear} | Especialistas en asesoramiento de
+        quiebras | Todos los derechos reservados.
+      </p>
     </div>
   </div>
 </footer>
@@ -87,7 +92,6 @@ const currentYear = new Date().getFullYear();
     overflow: hidden;
   }
 
-  /* Sutil gradiente para profundidad */
   footer::after {
     content: "";
     position: absolute;

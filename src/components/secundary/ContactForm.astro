@@ -1,0 +1,153 @@
+---
+import { Mail, Phone, Send } from "@lucide/astro";
+---
+
+<section id="contacto" class="py-20 px-8 bg-white overflow-hidden">
+  <div class="max-w-[1400px] mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <!-- Left Info -->
+      <div class="lg:col-span-5 space-y-6">
+        <div
+          class="flex items-center gap-3 text-primary font-bold uppercase tracking-[0.2em] text-[11px]"
+        >
+          <Mail class="w-4 h-4" />
+          <span class="border-b border-primary/30 pb-1">Consulta Gratuita</span>
+        </div>
+
+        <h2
+          class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-[1.18] tracking-tight text-balance"
+        >
+          Contacta con <span class="text-primary italic">nosotros</span>
+        </h2>
+
+        <p class="text-gray-600 text-base leading-relaxed">
+          Estamos aquí para brindarte la ayuda y asesoría que necesitas en tu
+          camino hacia la estabilidad financiera.
+        </p>
+
+        <div class="pt-4 border-t border-gray-100 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gray-400">
+            Línea directa
+          </p>
+          <a
+            href="tel:+17876345208"
+            class="inline-flex items-center gap-3 text-xl font-bold text-gray-900 hover:text-primary transition-colors tabular-nums"
+          >
+            <Phone class="w-5 h-5 text-primary shrink-0" />
+            <span>+1 (787) 634-5208</span>
+          </a>
+          <p class="text-sm text-gray-500">
+            Lunes a Viernes: 8:00 AM – 5:00 PM · Sábados: 8:00 AM – 12:00 PM
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Form -->
+      <div class="lg:col-span-7 bg-gray-50/70 border border-gray-100 p-8 lg:p-10">
+        <form id="contact-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label
+                for="nombre"
+                class="block text-sm font-semibold text-gray-800 mb-2"
+              >
+                Nombre
+              </label>
+              <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                required
+                placeholder="Tu nombre"
+                class="w-full bg-white border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-primary transition-colors"
+              />
+            </div>
+
+            <div>
+              <label
+                for="apellido"
+                class="block text-sm font-semibold text-gray-800 mb-2"
+              >
+                Apellido
+              </label>
+              <input
+                id="apellido"
+                name="apellido"
+                type="text"
+                required
+                placeholder="Tu apellido"
+                class="w-full bg-white border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-primary transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label
+                for="email"
+                class="block text-sm font-semibold text-gray-800 mb-2"
+              >
+                Tu email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="correo@ejemplo.com"
+                class="w-full bg-white border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-primary transition-colors"
+              />
+            </div>
+
+            <div>
+              <label
+                for="telefono"
+                class="block text-sm font-semibold text-gray-800 mb-2"
+              >
+                Número de Teléfono
+              </label>
+              <input
+                id="telefono"
+                name="telefono"
+                type="tel"
+                required
+                placeholder="(787) 000-0000"
+                class="w-full bg-white border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-primary transition-colors"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="mensaje"
+              class="block text-sm font-semibold text-gray-800 mb-2"
+            >
+              Tu mensaje
+            </label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              required
+              placeholder="Cuéntanos brevemente tu situación..."
+              class="w-full bg-white border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-primary transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <p class="text-xs text-gray-500 leading-relaxed">
+            Al enviar este formulario, aceptas nuestros términos y condiciones y
+            nuestra política de privacidad.
+          </p>
+
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-dark text-white px-8 py-4 text-xs font-bold uppercase tracking-widest transition-all cursor-pointer"
+          >
+            <Send class="w-4 h-4" />
+            <span>Enviar mensaje</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

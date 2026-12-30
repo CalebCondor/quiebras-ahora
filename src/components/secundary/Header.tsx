@@ -40,10 +40,8 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 w-full z-100 transition-all duration-500",
-        isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-lg py-4 border-b border-primary/5"
-          : "bg-transparent py-8",
+        "fixed top-0 left-0 w-full z-100 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-gray-100",
+        isScrolled ? "shadow-md py-3.5" : "py-4",
       )}
     >
       <div className="max-w-[1400px] mx-auto flex justify-between items-center px-8 relative">
@@ -107,7 +105,7 @@ export function Header() {
               >
                 <div className="h-full flex flex-col">
                   <SheetHeader className="p-8 pb-4 text-left border-b border-gray-50 bg-gray-50/50">
-                    <SheetTitle className="text-2xl font-['Playfair_Display'] text-primary font-bold">
+                    <SheetTitle className="text-2xl text-primary font-bold">
                       Menú
                     </SheetTitle>
                   </SheetHeader>

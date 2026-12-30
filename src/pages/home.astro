@@ -2,19 +2,19 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "@/components/Hero.astro";
 import AboutUs from "../components/AboutUs.astro";
-import WhoShout from "../components/secundary/who-shout.astro";
 import Services from "../components/secundary/Services.astro";
 import { TestimonialsSection } from "@/components/secundary/testimonials-section";
 import BlogPreview from "../components/secundary/BlogPreview.astro";
+import ContactForm from "../components/secundary/ContactForm.astro";
 import OfficesSection from "../components/secundary/Offices.astro";
 ---
 
 <Layout>
   <Hero />
   <AboutUs />
-  <WhoShout />
   <Services />
   <TestimonialsSection client:visible />
   <BlogPreview />
+  <ContactForm />
   <OfficesSection />
 </Layout>

@@ -19,10 +19,10 @@ const { showHeader = true } = Astro.props;
             <BookOpen class="w-5 h-5" />
             <span class="border-b border-primary/30 pb-1">Nuestro Blog</span>
           </div>
-          <h2 class="text-4xl md:text-5xl lg:text-6xl font-['Playfair_Display'] text-gray-900 leading-[1.15] mb-6">
-            Información y <span class="text-primary italic font-serif">Recursos</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-gray-900 leading-[1.18] mb-4 text-balance">
+            Información y <span class="text-primary italic">Recursos</span>
           </h2>
-          <p class="text-gray-600 text-lg leading-relaxed">
+          <p class="text-gray-600 text-base leading-relaxed max-w-xl">
             Manténgase informado con nuestros artículos más recientes sobre leyes de quiebras, finanzas personales y consejos legales expertos.
           </p>
         </div>
@@ -55,7 +55,7 @@ const { showHeader = true } = Astro.props;
 
           <!-- Post Content -->
           <div class="p-8 flex flex-col flex-1">
-            <div class="flex items-center gap-4 text-xs font-medium text-gray-400 mb-4 font-['Montserrat']">
+            <div class="flex items-center gap-4 text-xs font-medium text-gray-400 mb-4">
               <div class="flex items-center gap-1.5">
                 <Calendar class="w-3.5 h-3.5" />
                 <span>{post.date}</span>
@@ -66,7 +66,7 @@ const { showHeader = true } = Astro.props;
               </div>
             </div>
 
-            <h3 class="text-2xl font-['Playfair_Display'] font-bold text-gray-900 mb-4 group-hover:text-primary transition-colors leading-tight">
+            <h3 class="text-lg sm:text-xl font-bold tracking-tight text-gray-900 mb-3 group-hover:text-primary transition-colors leading-snug line-clamp-2">
               {post.title}
             </h3>
 

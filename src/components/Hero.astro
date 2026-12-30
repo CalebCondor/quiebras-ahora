@@ -1,73 +1,129 @@
 ---
+import { Phone, Clock, ShieldCheck, Scale, ArrowRight } from "@lucide/astro";
 
+const values = [
+  {
+    title: "Puntualidad",
+    description:
+      "Aseguramos cumplimiento exacto de plazos para cada proyecto.",
+    icon: Clock,
+  },
+  {
+    title: "Integridad Total",
+    description:
+      "Garantizamos transparencia y fiabilidad en cada acción.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Consejo Experto",
+    description:
+      "Ofrecemos orientación legal precisa para su tranquilidad.",
+    icon: Scale,
+  },
+];
 ---
 
 <section
-  class="relative h-full w-full flex items-center overflow-hidden lg:py-40 pt-28 pb-10"
+  id="inicio"
+  class="relative w-full min-h-[540px] lg:min-h-[640px] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-36 overflow-hidden bg-[#111]"
 >
-  <div class="absolute inset-0 -z-10">
+  <!-- Background Image + Responsive Dark Overlay -->
+  <div class="absolute inset-0 z-0">
     <img
-      src="/images/logo.png"
-      alt="Legal Team Background"
-      class="w-full h-full object-cover opacity-20"
+      src="/images/herobg.webp"
+      alt="Consulta legal con abogados especialistas en quiebras en Puerto Rico"
+      class="w-full h-full object-cover object-[65%_center] lg:object-center"
     />
     <div
-      class="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent"
+      class="absolute inset-0 bg-gradient-to-b from-black/82 via-black/75 to-black/88 lg:bg-gradient-to-r lg:from-black/88 lg:via-black/72 lg:to-black/45"
     >
     </div>
   </div>
 
-  <div class="max-w-[1400px] mx-auto w-full px-8">
-    <div class="max-w-[800px] relative">
-      <h1
-        class="text-5xl md:text-7xl font-bold text-gray-900 leading-[1.1] mb-8 animate-up"
-      >
-        El Equipo de Defensa Legal <br />
-        <span class="text-primary italic font-serif"
-          >Que Usted Realmente Merece</span
-        >
-      </h1>
+  <!-- Main Hero Content -->
+  <div
+    class="relative z-10 max-w-[1400px] mx-auto w-full px-5 sm:px-8 my-auto py-8 sm:py-12 lg:py-16"
+  >
+    <div class="max-w-2xl">
       <p
-        class="text-[1.1rem] md:text-xl leading-relaxed text-gray-600 mb-10 max-w-[600px] animate-up delay-100"
+        class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-white/90 bg-white/10 backdrop-blur-xs border border-white/15 px-3 py-1.5 rounded-full mb-4 sm:mb-5"
       >
-        Expertos en leyes de quiebra dedicados a proteger su patrimonio y
-        brindarle la tranquilidad financiera que su familia necesita. Un nuevo
-        comienzo es posible.
+        <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span>
+        <span>Consultas gratis · Puerto Rico</span>
       </p>
 
-      <div class="animate-up delay-200">
+      <h1
+        class="text-[1.75rem] sm:text-4xl lg:text-5xl font-bold text-white leading-[1.16] tracking-tight mb-4 text-balance"
+      >
+        Más de 33 años de experiencia en Quiebras
+      </h1>
+
+      <p
+        class="text-sm sm:text-base lg:text-lg leading-relaxed text-white/80 mb-2.5 max-w-xl"
+      >
+        Miles de clientes representados exitosamente. Defendemos tus derechos
+        con profesionalismo y ética.
+      </p>
+
+      <p
+        class="text-sm sm:text-base text-white/90 font-medium leading-relaxed mb-6 sm:mb-8"
+      >
+        Llámanos al{" "}
+        <a
+          href="tel:+17876345208"
+          class="text-white font-bold underline decoration-primary decoration-2 underline-offset-4 hover:text-white/80 tabular-nums whitespace-nowrap"
+        >
+          +1 (787) 634-5208
+        </a>{" "}
+        sin compromiso.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+        <a
+          href="tel:+17876345208"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-dark text-white px-7 py-3.5 font-bold text-xs sm:text-sm uppercase tracking-widest transition-all shadow-lg hover:-translate-y-0.5"
+        >
+          <Phone class="w-4 h-4 shrink-0" />
+          <span>Llamar ahora</span>
+        </a>
+
         <a
           href="#contacto"
-          class="inline-block bg-primary hover:bg-primary-dark text-white px-11 py-5 rounded-sm font-bold text-base uppercase tracking-widest transition-all hover:-translate-y-1.5 hover:shadow-2xl"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/35 bg-white/10 hover:bg-white hover:text-gray-900 text-white backdrop-blur-xs px-7 py-3.5 font-bold text-xs sm:text-sm uppercase tracking-widest transition-all"
         >
-          Solicitar Consulta
+          <span>Haz tu cita</span>
+          <ArrowRight class="w-4 h-4 shrink-0" />
         </a>
       </div>
     </div>
   </div>
 
-  <style>
-    .animate-up {
-      opacity: 0;
-      transform: translateY(30px);
-      animation: fadeInUp 0.8s ease forwards;
-    }
-
-    .delay-100 {
-      animation-delay: 0.2s;
-    }
-    .delay-200 {
-      animation-delay: 0.4s;
-    }
-    .delay-300 {
-      animation-delay: 0.6s;
-    }
-
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  </style>
+  <!-- Bottom Values Bar Integrated Over Image -->
+  <div
+    class="relative z-10 w-full bg-black/65 backdrop-blur-md border-t border-white/15"
+  >
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
+      <div
+        class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/15"
+      >
+        {
+          values.map((item) => (
+            <div class="py-4 md:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex items-start gap-3">
+              <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-primary/20 border border-primary/40 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <item.icon class="w-4 h-4" />
+              </div>
+              <div>
+                <h2 class="text-[13px] sm:text-sm font-bold text-white leading-snug mb-0.5">
+                  {item.title}
+                </h2>
+                <p class="text-xs sm:text-[13px] text-white/75 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
 </section>
